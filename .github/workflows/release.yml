@@ -1,0 +1,28 @@
+name: release
+
+on:
+  push:
+    tags: ["*-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip skills
+        run: |
+          partner="${GITHUB_REF_NAME%-v*}"
+          test -d "$partner/skills"
+          mkdir dist
+          for dir in "$partner"/skills/*/; do
+            name="$(basename "$dir")"
+            (cd "$partner/skills" && zip -r "../../dist/$name.zip" "$name")
+          done
+          ls dist
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$GITHUB_REF_NAME" --generate-notes
