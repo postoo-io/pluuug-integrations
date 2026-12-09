@@ -9,8 +9,11 @@
 
 | 폴더 | SaaS | 하는 일 |
 |---|---|---|
+| [`vox`](vox/skills/vox-pluuug/SKILL.md) | vox.ai (AI 전화) | 걸려 온 전화 문의를 플러그 고객·의뢰로 등록, 플러그 고객에게 확인 전화를 걸고 결과를 의뢰에 남김 |
 
 ## 설치
+
+먼저 AI 앱에 플러그 MCP(`https://mcp-api.pluuug.com/mcp`)와 그 SaaS의 MCP를 둘 다 연결해 두세요. claude.ai 무료 플랜은 커스텀 커넥터를 1개만 추가할 수 있어 유료 플랜이 필요합니다.
 
 ### claude.ai (웹·데스크톱)
 1. [Releases](../../releases)에서 스킬 zip을 내려받습니다.
