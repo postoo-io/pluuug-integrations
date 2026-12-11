@@ -1,0 +1,15 @@
+{
+  "name": "pluuug-integrations",
+  "description": "플러그(Pluuug)와 외부 SaaS를 AI로 함께 쓰게 해 주는 연계 스킬 모음",
+  "owner": {
+    "name": "플러그(Pluuug)"
+  },
+  "plugins": [
+    {
+      "name": "vox",
+      "description": "vox.ai(AI 전화)로 걸려 온 문의를 플러그 고객·의뢰로 등록하고, 플러그 고객에게 확인 전화를 걸어 결과를 의뢰에 남긴다.",
+      "source": "./vox",
+      "category": "productivity"
+    }
+  ]
+}

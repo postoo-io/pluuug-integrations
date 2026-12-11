@@ -1,0 +1,6 @@
+{
+  "name": "vox",
+  "version": "1.0.0",
+  "description": "vox.ai(AI 전화)로 걸려 온 문의를 플러그 고객·의뢰로 등록하고, 플러그 고객에게 확인 전화를 걸어 결과를 의뢰에 남긴다.",
+  "repository": "https://github.com/postoo-io/pluuug-integrations"
+}
