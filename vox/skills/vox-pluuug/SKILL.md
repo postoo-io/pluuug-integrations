@@ -53,7 +53,7 @@ description: vox.ai(AI 전화)와 플러그(Pluuug)를 이어 쓴다. 복스로 
    - `save_manual`(mode=create, 에이전트의 head_revision을 `expected_head_revision`으로)로 매뉴얼 "문의 접수"를 만든다. trigger: "고객이 새로 일을 맡기거나 견적·제작을 문의할 때 (진행 중인 건 문의·영업 전화는 제외)". 본문은 규칙 글 5단계의 규칙 블록을 그대로 쓰되 `{접수}`는 `@tool:{pluuug_intake의 id}`로 바꾼다.
    - 저장 결과에 `authoring_checks`가 오면 고쳐 다시 저장한다.
 6. **시험(6단계)** — `create_chat`·`create_chat_message`로 규칙 글의 시험 고객 대화를 한 번 하고, `get_chat`으로 도구 응답을 읽어 규칙 글대로 확인한다. 키를 바꿔야 하면(403) `save_tool`(mode=update)에 새 키를 담은 `headers` 전체를 보낸다.
-7. **번호 연결·보고(7단계)** — `list_numbers`(kind=general)로 번호를 보여 주고, 사용자가 번호를 골라 확인하면 `set_number_agents`로 받는 에이전트(inbound)에 연결한다. 번호가 없으면 "복스 대시보드에서 번호를 먼저 준비해 주세요"라고 하고 끝낸다. 실제 전화 시험은 사용자가 그 번호로 걸어 본다. 옛 도구가 있었으면 "복스 대시보드의 도구 화면에서 `pluuug_client_search`·`pluuug_client_register`·`pluuug_inquiry_register`를 지워 주세요(업체 API 키가 들어 있습니다)"라고 적는다. 보고에 "새 일 문의가 아닌 통화(진행 중인 건 문의 등)는 플러그에 남지 않으니 복스 통화 기록에서 확인해 주세요"를 함께 적는다.
+7. **번호 연결·보고(7단계)** — `list_numbers`(kind=general)로 번호를 보여 주고, 사용자가 번호를 골라 확인하면 `set_number_agents`로 받는 에이전트(inbound)에 연결한다. 번호가 없으면 "복스 대시보드에서 번호를 먼저 준비해 주세요"라고 하고 연결 없이 아래 보고(옛 도구 지우기 안내 포함)로 넘어간다. 실제 전화 시험은 사용자가 그 번호로 걸어 본다. 옛 도구가 있었으면 "복스 대시보드의 도구 화면에서 `pluuug_client_search`·`pluuug_client_register`·`pluuug_inquiry_register`를 지워 주세요(업체 API 키가 들어 있습니다)"라고 적는다. 보고에 "새 일 문의가 아닌 통화(진행 중인 건 문의 등)는 플러그에 남지 않으니 복스 통화 기록에서 확인해 주세요"를 함께 적는다.
 
 ## B. 확인 전화
 
